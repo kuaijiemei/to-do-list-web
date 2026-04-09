@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>待办事项</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <section class="card">
+      <h1>🐾 我的待办清单</h1>
+      <p class="subtitle">规划今天，专注当下</p>
+
+      <form id="todo-form" class="todo-form" autocomplete="off">
+        <label for="todo-input" class="sr-only">输入任务内容</label>
+        <input
+          id="todo-input"
+          type="text"
+          placeholder="今天要做什么？"
+          maxlength="120"
+          required
+        >
+        <label for="priority-select" class="sr-only">选择优先级</label>
+        <select id="priority-select" aria-label="优先级">
+          <option value="high">高</option>
+          <option value="medium" selected>中</option>
+          <option value="low">低</option>
+        </select>
+        <button type="submit">➕ 添加任务</button>
+      </form>
+
+      <div class="stats" aria-live="polite">
+        <span id="pending-count">未完成：0</span>
+        <span id="completed-count">已完成：0</span>
+        <button id="clear-completed-btn" type="button" class="clear-btn">清空已完成</button>
+        <button id="clear-all-btn" type="button" class="clear-btn clear-btn-danger">全部清空</button>
+      </div>
+
+      <ul id="todo-list" class="todo-list" aria-label="任务列表"></ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
